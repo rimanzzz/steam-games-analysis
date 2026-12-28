@@ -29,3 +29,30 @@ fig.savefig(charts / '01_rating_by_year.png',
             dpi=160, bbox_inches='tight')
 
 plt.show()
+
+# Столбчатая диаграмма
+category_ratings = rating_by_category(games)
+
+categories = ['Бесплатная', 'Недорогая', 'Бюджетная',
+              'Средняя', 'Дорогая', 'Премиальная']
+
+ratings = []
+
+for category in categories:
+    ratings.append(category_ratings[category])
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+bars = ax.bar(categories, ratings, color='steelblue')
+ax.bar_label(bars, fmt='%.2f', padding=3)
+
+ax.set_title('Средний рейтинг игр Steam по ценовым категориям')
+ax.set_xlabel('Ценовая категория')
+ax.set_ylabel('Средний рейтинг, %')
+ax.set_ylim(0, 100)
+ax.grid(axis='y', alpha=0.3)
+
+fig.savefig(charts / '02_rating_by_category.png',
+            dpi=160, bbox_inches='tight')
+
+plt.show()
