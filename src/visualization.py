@@ -56,3 +56,24 @@ fig.savefig(charts / '02_rating_by_category.png',
             dpi=160, bbox_inches='tight')
 
 plt.show()
+
+prices = []
+
+for game in games:
+    if 0 <= game['Price'] <= 60:
+        prices.append(game['Price'])
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+ax.hist(prices, bins=30, range=(0, 60),
+        color='steelblue', edgecolor='black')
+
+ax.set_title('Распределение стоимости игр Steam до 60 долларов')
+ax.set_xlabel('Стоимость игры, $')
+ax.set_ylabel('Количество игр')
+ax.grid(axis='y', alpha=0.3)
+
+fig.savefig(charts / '03_price_distribution.png',
+            dpi=160, bbox_inches='tight')
+
+plt.show()
