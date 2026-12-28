@@ -52,7 +52,6 @@ def best_category(ratings):
             best = category
     return best, max_rating
 category, rating = best_category(ratings)
-print(f'Лучшая категория: {category} — {rating:.2f}%')
 
 def rating_by_year(games):
     totals = {}
@@ -68,5 +67,20 @@ def rating_by_year(games):
     return ratings_year
 year_ratings = rating_by_year(games)
 
-for year in sorted(year_ratings):
-    print(f'{year}: {year_ratings[year]:.2f}%')
+def compare_indie(games):
+    indie = []
+    non_indie = []
+
+    for game in games:
+        if game['Is indie'] is True:
+            indie.append(game)
+        elif game['Is indie'] is False:
+            non_indie.append(game)
+
+    return average_rating(indie), average_rating(non_indie)
+
+
+indie_rating, non_indie_rating = compare_indie(games)
+
+print(f'Инди-игры: {indie_rating:.2f}%')
+print(f'Остальные игры: {non_indie_rating:.2f}%')
