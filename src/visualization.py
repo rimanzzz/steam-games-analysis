@@ -77,3 +77,31 @@ fig.savefig(charts / '03_price_distribution.png',
             dpi=160, bbox_inches='tight')
 
 plt.show()
+
+prices = []
+ratings = []
+
+for game in games:
+    if (0 <= game['Price'] <= 60
+            and game['Total reviews'] >= 100
+            and game['Rating'] is not None):
+        prices.append(game['Price'])
+        ratings.append(game['Rating'])
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+ax.scatter(prices, ratings, s=12, alpha=0.25, color='steelblue')
+
+ax.set_xlim(0, 60)
+ax.set_ylim(0, 100)
+
+ax.set_title('Связь стоимости и рейтинга игр Steam\n'
+             '(до 60 долларов, не менее 100 отзывов)')
+ax.set_xlabel('Стоимость игры, $')
+ax.set_ylabel('Пользовательский рейтинг, %')
+ax.grid(alpha=0.3)
+
+fig.savefig(charts / '04_price_rating.png',
+            dpi=160, bbox_inches='tight')
+
+plt.show()
