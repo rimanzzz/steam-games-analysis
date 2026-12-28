@@ -139,6 +139,9 @@ def save_results(games):
             file.write(f'{year}: {year_ratings[year]:.2f}%\n')
 
 
-save_results(games)
+if __name__ == '__main__':
+    games = load_data('../data/source.csv')
+    save_results(games)
 
-
+    with open('../results/answers.txt', 'r', encoding='utf-8') as file:
+        print(file.read())

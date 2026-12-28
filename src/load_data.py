@@ -39,6 +39,3 @@ def load_data(filename):
     return games
 
 games = load_data('../data/source.csv')
-
-for game in games[:10]:
-    print(game['Name'], game['Genres'], game['Is indie'])
