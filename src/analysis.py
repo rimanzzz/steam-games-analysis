@@ -2,6 +2,7 @@ from load_data import load_data
 
 games = load_data('../data/source.csv')
 
+
 def average_price(games):
     if not games:
         return None
@@ -10,6 +11,7 @@ def average_price(games):
     for game in games:
         total += game['Price']
     return total / len(games)
+
 
 def average_rating(games):
     total = count = 0
@@ -23,6 +25,31 @@ def average_rating(games):
         return total / count
     return None
 
-print(f'Количество игр: {len(games)}')
-print(f'Средняя цена: {average_price(games):.2f} $')
-print(f'Средний рейтинг: {average_rating(games):.2f}%')
+def rating_by_category(games):
+    totals = {}
+    counts = {}
+    for game in games:
+        if game['Rating'] != None:
+            category = game['Price category']
+            totals[category] = totals.get(category, 0) + game['Rating']
+            counts[category] = counts.get(category, 0) + 1
+    averages = {}
+    for key in totals:
+        averages[key] = totals[key] / counts[key]
+
+    return averages
+
+
+ratings = rating_by_category(games)
+
+
+def best_category(ratings):
+    best = None
+    max_rating = -1
+    for category, rating in ratings.items():
+        if rating > max_rating:
+            max_rating = rating
+            best = category
+    return best, max_rating
+category, rating = best_category(ratings)
+print(f'Лучшая категория: {category} — {rating:.2f}%')
